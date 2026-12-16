@@ -1,9 +1,0 @@
-document.documentElement.classList.add('js');
-initLinks();
-initHeader();
-initGallery();
-initDialogs();
-initFloat();
-initGames();
-initReveal();
-initApi();
