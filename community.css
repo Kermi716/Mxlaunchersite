@@ -1,0 +1,23 @@
+.community { background: var(--plum); overflow: clip; }
+.channel { display: flex; align-items: center; justify-content: center; gap: 4vw; position: relative; isolation: isolate; }
+.channel::before, .channel::after { content: ""; position: absolute; z-index: -1; width: calc(50vw - 29%); height: 100%; background: url(../../assets/trail.svg) center / 100% 100% no-repeat; pointer-events: none; }
+.channel::before { right: 79%; }
+.channel::after { left: 79%; transform: rotate(180deg); }
+.channel > img { width: clamp(120px, 17vw, 280px); margin-block: max(-.6vw, -10px); transition: transform .45s ease-in-out; pointer-events: none; }
+.channel .chat { transform: rotate(-9deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .channel:is(:hover, :focus-visible) .chat { transform: translate(-4%, -3%) rotate(-15deg); }
+  .channel:is(:hover, :focus-visible) .plane { transform: translate(4%, -3%) rotate(-5deg); }
+}
+.channel span { font: 800 clamp(20px, 3vw, 54px)/1.1 var(--title); letter-spacing: -.04em; }
+.channel b, .notice { color: var(--accent); }
+.notice { margin-bottom: 16px; }
+.channel .i { display: inline-block; width: .86em; height: .86em; margin-left: .22em; vertical-align: middle; }
+@media (max-width: 640px) {
+  .channel { gap: 0; padding-block: 14px; text-align: center; }
+  .channel::before, .channel::after { height: 65%; width: 22vw; }
+  .channel::before { right: 81%; }
+  .channel::after { left: 81%; }
+  .channel > img { flex: none; width: 25vw; }
+  .channel span { max-width: 8em; }
+}

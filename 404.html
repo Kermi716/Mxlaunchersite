@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111012">
+<meta name="robots" content="noindex">
+<base href="/">
+<script>
+if (location.protocol === 'file:') document.querySelector('base').href = new URL('.', location.href).href;
+</script>
+<title>404 · MXlauncher</title>
+<link rel="icon" href="./favicon/favicon.ico" sizes="any">
+<link rel="icon" href="./favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="./favicon/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="./favicon/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="./favicon/site.webmanifest">
+<script>
+for (const name of ['fonts', 'style', 'sections/notfound']) {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = './css/' + name + '.css';
+  document.head.append(link);
+}
+</script>
+</head>
+<body class="not-found">
+<main class="lost wrap">
+  <a href="./index.html" class="mark" aria-label="MXlauncher, на главную"><img loading="lazy" src="./assets/logo.png" alt="" width="40" height="40"><span><b>MX</b>launcher</span></a>
+  <div class="art">
+    <h1>404</h1>
+    <img loading="lazy" class="prop lore" src="./assets/awp.png" alt="">
+    <img loading="lazy" class="prop hook" src="./assets/huk.png" alt="">
+  </div>
+  <div class="message">
+  <h2>Страница не найдена</h2>
+  <p id="path"></p>
+  <a class="btn" href="./index.html">На главную</a>
+  </div>
+</main>
+<script>
+for (const src of ['./js/ui/float.js', './js/404.js']) {
+  const script = document.createElement('script');
+  script.async = false;
+  script.src = src;
+  document.body.append(script);
+}
+</script>
+</body>
+</html>
