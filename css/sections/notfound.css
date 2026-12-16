@@ -1,0 +1,42 @@
+.not-found, #failure { background: var(--plum); }
+.lost { display: grid; grid-template-columns: 38% 57%; grid-template-rows: var(--nav) 1fr; justify-content: space-between; align-items: center; min-height: 100svh; padding-bottom: var(--nav); }
+.lost .mark { grid-column: 1 / -1; justify-self: start; }
+.lost .art { grid-column: 2; grid-row: 2; position: relative; container-type: inline-size; user-select: none; }
+.art h1 { color: var(--accent); font: 900 38cqw/1 var(--brand); letter-spacing: -.08em; transform: skew(-8deg); }
+.art img { pointer-events: none; }
+.lore { width: min(49%, 320px); top: 0; right: 4%; translate: 0 -52%; --tilt: 8deg; --d: 1; }
+.hook { width: 40%; bottom: -29%; left: 0; --tilt: -22deg; --d: -.7; }
+.message { min-width: 0; }
+.message h2 { font-size: clamp(28px, 4.1vw, 78px); }
+.message p { margin-top: 18px; color: var(--soft); overflow-wrap: anywhere; }
+.message p:empty { display: none; }
+.message .btn { margin-top: 30px; }
+@media (max-width: 800px) {
+  .lost { grid-template-columns: 100%; grid-template-rows: var(--nav) auto auto; align-content: center; padding-bottom: 40px; }
+  .lost .art { grid-column: 1; width: min(96%, 460px); margin: min(24vw, 116px) auto min(20vw, 96px); }
+  .message h2 { font-size: clamp(28px, 7.8vw, 44px); }
+}
+
+#failure { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow-x: clip; }
+#failure .message h2 { font-size: clamp(26px, 3.3vw, 56px); overflow-wrap: anywhere; }
+.error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 28px; }
+.error-actions .btn { margin: 0; }
+.error-actions .btn:disabled { background: var(--line); color: var(--soft); cursor: wait; }
+[data-release] { text-decoration: underline; text-underline-offset: 4px; }
+
+
+#error-title:focus { outline: none; }
+
+.cry, .no-download .prop { display: none; }
+.no-download .art { align-self: end; height: min(78svh, 55vw, 900px); }
+.no-download .lost { grid-template-columns: 46% 50%; padding-bottom: 0; }
+.no-download .message { container-type: inline-size; }
+#failure.no-download .message h2 { font-size: min(12cqw, 94px); letter-spacing: -.045em; overflow-wrap: normal; }
+.no-download .art h1 { position: absolute; top: 48%; transform: translateY(-50%) skew(-8deg); color: #aa3869; }
+.no-download .cry { display: block; position: absolute; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+@media (max-width: 800px) {
+  .no-download .lost { grid-template-columns: 100%; align-content: start; grid-template-rows: var(--nav) 1fr auto; }
+  #failure.no-download .message h2 { font-size: min(12cqw, 62px); }
+  .no-download .art { grid-row: 3; margin-block: 30px 0; height: min(88vw, 460px); }
+  .no-download .message { margin-top: 28px; }
+}

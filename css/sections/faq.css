@@ -1,0 +1,25 @@
+.help { display: grid; grid-template-columns: 46% 48%; justify-content: space-between; border-top: 1px solid var(--line); }
+.help h2 { font-size: clamp(26px, 3vw, 56px); margin-bottom: 28px; }
+.start ol { counter-reset: step; display: grid; gap: 16px; margin: 0 0 32px; }
+.start li { display: flex; align-items: baseline; gap: 18px; color: var(--soft); font-size: clamp(16px, 1.3vw, 22px); }
+.start li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font: 700 .8em var(--brand); color: var(--accent); }
+.start .btn { gap: .35em; }
+.questions .link { margin-bottom: 18px; color: var(--accent); }
+
+.questions { border-bottom: 1px solid var(--line); }
+.questions details { border-top: 1px solid var(--line); }
+.questions summary { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: 1.2em 0; font-size: clamp(18px, 1.4vw, 26px); font-weight: 710; letter-spacing: -.025em; transition: color .2s; }
+.questions summary:hover { color: var(--accent); }
+.questions summary .i { transition: transform .22s; }
+.questions details[open] summary .i { transform: rotate(45deg); }
+.questions p { max-width: 56ch; padding: 0 1em 1.5em 0; color: var(--soft); font-size: clamp(16px, 1.15vw, 20px); }
+.questions a { text-decoration: underline; text-underline-offset: .25em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .questions details[open] p { animation: drop .28s ease-out; }
+  @keyframes drop { from { opacity: .2; translate: 0 12px; } }
+}
+
+@media (max-width: 800px) {
+  .help { grid-template-columns: 100%; gap: 56px; }
+}

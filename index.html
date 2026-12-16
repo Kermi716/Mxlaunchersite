@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111012">
+<meta name="color-scheme" content="dark">
+<title>MXlauncher</title>
+<meta name="description" content="MXlauncher: лаунчер для Windows. Каталог игр и загрузка лаунчера. Без рекламы и обязательных подписок.">
+<link rel="icon" href="./favicon/favicon.ico" sizes="any">
+<link rel="icon" href="./favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="./favicon/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="./favicon/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="./favicon/site.webmanifest">
+<link rel="canonical" href="https://mxlauncher.xyz/">
+<link rel="stylesheet" href="./css/fonts.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/sections/header.css">
+<link rel="stylesheet" href="./css/sections/hero.css">
+<link rel="stylesheet" href="./css/sections/games.css">
+<link rel="stylesheet" href="./css/sections/gallery.css">
+<link rel="stylesheet" href="./css/sections/faq.css">
+<link rel="stylesheet" href="./css/sections/community.css">
+<link rel="stylesheet" href="./css/sections/footer.css">
+<link rel="stylesheet" href="./css/sections/notfound.css">
+<script defer src="./js/config.js"></script>
+<script defer src="./js/data/games.js"></script>
+<script defer src="./js/ui/links.js"></script>
+<script defer src="./js/ui/header.js"></script>
+<script defer src="./js/ui/dialogs.js"></script>
+<script defer src="./js/ui/float.js"></script>
+<script defer src="./js/ui/games.js"></script>
+<script defer src="./js/ui/gallery.js"></script>
+<script defer src="./js/ui/reveal.js"></script>
+<script defer src="./js/ui/errors.js"></script>
+<script defer src="./js/ui/api.js"></script>
+<script defer src="./js/sc.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a href="#top" class="mark" aria-label="MXlauncher, в начало">
+      <img src="./assets/logo.png" alt="" width="40" height="40">
+      <span><b>MX</b>launcher</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#games">Игры</a>
+      <a href="#screens">Интерфейс</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <a class="tg" data-link="tg" aria-label="Telegram-канал"><img class="i" src="./assets/icons/sprite.svg#send" alt=""></a>
+      <a class="get" data-link="file" hidden>Скачать</a>
+      <button type="button" class="burger" data-open="menu" aria-label="Открыть меню"><img class="i" src="./assets/icons/sprite.svg#menu" alt=""></button>
+    </div>
+  </div>
+  <dialog id="menu" class="menu" aria-label="Навигация">
+    <div class="menu-body">
+      <div class="menu-top">
+        <span class="mark"><img src="./assets/logo.png" alt="" width="36" height="36"><span><b>MX</b>launcher</span></span>
+        <button type="button" class="sq" data-close aria-label="Закрыть меню"><img class="i" src="./assets/icons/sprite.svg#x" alt=""></button>
+      </div>
+      <nav aria-label="Меню телефона">
+        <a href="#games"><img class="i" src="./assets/icons/sprite.svg#puzzle" alt="">Игры</a>
+        <a href="#screens"><img class="i" src="./assets/icons/sprite.svg#monitor" alt="">Интерфейс</a>
+        <a href="#install"><img class="i" src="./assets/icons/sprite.svg#download" alt="">Установка</a>
+        <a href="#faq"><img class="i" src="./assets/icons/sprite.svg#newspaper" alt="">FAQ</a>
+      </nav>
+      <div class="menu-contact" data-needs="tg support">
+        <a data-link="tg"><img class="i" src="./assets/icons/sprite.svg#send" alt="">Telegram</a>
+        <a data-link="support"><img class="i" src="./assets/icons/sprite.svg#user-round" alt="">Поддержка</a>
+      </div>
+    </div>
+  </dialog>
+</header>
+
+<div id="top">
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 id="hero-title">Лаунчер читов <span>MXlauncher</span></h1>
+        <p class="intro">Выбери игру в каталоге и запусти сборку без рекламы и подписок.</p>
+        <p class="notice" hidden role="status">На сервере идут технические работы</p>
+        <div class="hero-actions">
+          <a class="btn" data-link="file" hidden><img class="i" src="./assets/icons/sprite.svg#download" alt="">Скачать</a>
+          <p class="meta" data-version hidden>Версия <strong data-cfg="version"></strong> · <span data-cfg="os"></span></p>
+          <button type="button" class="meta" data-release hidden></button>
+        </div>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <span>MX</span>
+        <picture>
+          <source media="(max-width: 900px)" srcset="./assets/installchelphone.png">
+          <img class="actor" src="./assets/installchel.png" alt="" fetchpriority="high">
+        </picture>
+        <img class="prop f-knife" src="./assets/knife.png" alt="">
+        <img class="prop f-helmet" src="./assets/helmet.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap games" id="games" aria-labelledby="games-title">
+    <div class="game-art" aria-hidden="true">
+      <div class="stripes"><i></i><i></i><i></i><i></i></div>
+      <img src="./assets/instachelgame.png" alt="" loading="lazy">
+    </div>
+    <div class="game-content">
+    <div class="games-head">
+      <h2 id="games-title">Игры</h2>
+      <button type="button" aria-expanded="false" aria-controls="more" class="link">
+        <span>Все игры</span><img class="i" src="./assets/icons/sprite.svg#plus" alt="">
+      </button>
+    </div>
+    <ul class="lineup"></ul>
+    <ul id="more" hidden></ul>
+    </div>
+  </section>
+
+  <section class="wrap gallery" id="screens" aria-labelledby="screens-title">
+    <div>
+      <h2 id="screens-title">Интерфейс</h2>
+      <div class="tabs" role="group" aria-label="Экраны лаунчера" hidden>
+        <button type="button" data-src="./assets/Screenshot_1.png" aria-pressed="false">Главная</button>
+        <button type="button" data-src="./assets/Screenshot_2.png" aria-pressed="false">Каталог</button>
+        <button type="button" data-src="./assets/Screenshot_3.png" aria-pressed="false">Новости</button>
+        <button type="button" data-src="./assets/Screenshot_5.png" aria-pressed="true">Настройки</button>
+      </div>
+    </div>
+    <p class="empty-shots" role="status" hidden>Скриншоты лаунчера ещё не загружены</p>
+    <button class="preview" type="button" data-open="viewer" aria-label="Увеличить скриншот" hidden>
+      <img class="screen" alt="" draggable="false">
+      <img class="i" src="./assets/icons/sprite.svg#maximize" alt="">
+    </button>
+    <dialog id="viewer" aria-label="Скриншоты MXlauncher">
+      <div class="viewer-bar">
+        <span aria-live="polite">Настройки</span>
+        <button type="button" class="sq" data-step="-1" aria-label="Назад"><img class="i" src="./assets/icons/sprite.svg#arrow-left" alt=""></button>
+        <button type="button" class="sq" data-step="1" aria-label="Вперёд"><img class="i" src="./assets/icons/sprite.svg#arrow-right" alt=""></button>
+        <button type="button" class="sq" data-close aria-label="Закрыть"><img class="i" src="./assets/icons/sprite.svg#x" alt=""></button>
+      </div>
+      <img class="screen" alt="" draggable="false">
+    </dialog>
+  </section>
+
+  <section class="wrap help" id="install" aria-labelledby="install-title">
+    <div class="start">
+      <h2 id="install-title">Первый запуск</h2>
+      <ol>
+        <li>Скачай и открой MXlauncher.</li>
+        <li>Войди в аккаунт.</li>
+        <li>Выбери игру во вкладке «Читы».</li>
+      </ol>
+      <a class="btn" data-link="file" hidden><img class="i" src="./assets/icons/sprite.svg#download" alt="">Скачать для <span data-cfg="os"></span></a>
+    </div>
+    <div class="questions" id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Как обновить лаунчер?<img class="i" src="./assets/icons/sprite.svg#plus" alt=""></summary>
+        <p>Открой настройки и нажми «Проверить версию».</p>
+        <button type="button" class="link" data-open="viewer" data-settings hidden>Показать настройки <img class="i" src="./assets/icons/sprite.svg#maximize" alt=""></button>
+      </details>
+      <details>
+        <summary>Где найти резервный ключ?<img class="i" src="./assets/icons/sprite.svg#plus" alt=""></summary>
+        <p>В разделе «Аккаунт». После замены старый ключ перестаёт работать.</p>
+      </details>
+      <details>
+        <summary>Как привязать Telegram?<img class="i" src="./assets/icons/sprite.svg#plus" alt=""></summary>
+        <p>Открой «Аккаунт» и выбери Telegram. Там же можно отменить привязку.</p>
+      </details>
+    </div>
+  </section>
+
+  <aside class="community" data-needs="tg">
+    <a class="wrap channel" data-link="tg">
+      <img class="chat" src="./assets/massage.png" alt="" loading="lazy">
+      <span>Новости в <b>Telegram</b><img class="i" src="./assets/icons/sprite.svg#arrow-up-right" alt=""></span>
+      <img class="plane" src="./assets/tgglass.png" alt="" loading="lazy">
+    </a>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-nav">
+      <div class="footer-brand">
+        <a href="#top" class="mark" aria-label="MXlauncher, в начало"><img src="./assets/logo.png" alt="" width="36" height="36"><span><b>MX</b>launcher</span></a>
+        <span data-version hidden>v<span data-cfg="version"></span></span>
+        <button type="button" data-check hidden>Версия недоступна</button>
+      </div>
+      <nav aria-label="Ссылки">
+        <a data-link="file" hidden>Скачать</a>
+        <a data-link="tg">Telegram</a>
+        <a data-link="chat">Чат</a>
+        <a data-link="support">Поддержка</a>
+        <span data-offline>Поддержка пока недоступна</span>
+      </nav>
+      <a class="sq" href="#top" aria-label="Наверх"><img class="i" src="./assets/icons/sprite.svg#arrow-up" alt=""></a>
+    </div>
+
+  </div>
+</footer>
+</div>
+<dialog id="failure" aria-labelledby="error-title">
+  <div class="lost wrap">
+    <button class="mark" type="button" data-close><img src="./assets/logo.png" alt="" width="40" height="40"><span><b>MX</b>launcher</span></button>
+    <div class="art" aria-hidden="true">
+      <h1></h1>
+      <img class="cry" src="./assets/installcrychel.png" loading="lazy" alt="">
+      <img class="prop lore" src="./assets/awp.png" alt="">
+      <img class="prop hook" src="./assets/huk.png" alt="">
+    </div>
+    <div class="message">
+      <h2 id="error-title" tabindex="-1" autofocus></h2>
+      <p></p>
+      <div class="error-actions">
+        <button class="btn" type="button" data-retry></button>
+        <button class="link" type="button" data-close>Вернуться</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

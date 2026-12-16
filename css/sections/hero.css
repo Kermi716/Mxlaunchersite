@@ -1,0 +1,32 @@
+.hero { padding-top: var(--nav); background: var(--plum); overflow: clip; }
+.hero-inner { display: grid; grid-template-columns: 48% 52%; align-items: center; }
+.hero-copy { position: relative; z-index: 1; padding-block: clamp(48px, 6vw, 114px) clamp(70px, 8vw, 154px); }
+h1 { font-size: clamp(44px, 5.25vw, 98px); letter-spacing: -.045em; }
+h1 span { display: block; margin-top: .09em; color: var(--accent); font: 850 .94em/1.1 var(--brand); letter-spacing: -.055em; text-transform: none; }
+.intro { max-width: 35ch; margin: 1.4em 0 1.85em; color: #e2d6de; font-size: clamp(17px, 1.4vw, 25px); line-height: 1.5; text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.hero-actions .btn { min-width: 11em; }
+.meta { color: #cfb9c5; font-size: clamp(14px, 1vw, 18px); font-weight: 630; }
+.hero-actions [data-release] { flex-basis: 100%; text-align: left; }
+.meta strong { color: #fff; }
+.orbit { position: relative; align-self: stretch; container-type: inline-size; min-height: min(42vw, 785px); pointer-events: none; user-select: none; }
+.orbit span { position: absolute; top: 49%; left: 49%; color: #a73868; font: 900 54cqw/1 var(--brand); letter-spacing: -.09em; transform: translate(-50%, -50%) skew(-11deg) rotate(-8deg); }
+.actor { position: absolute; bottom: -12%; right: 1%; height: 108%; width: 96%; object-fit: contain; object-position: bottom; transform: scaleX(-1); }
+.f-knife { --tilt: -12deg; --d: 1; width: 34%; bottom: 4%; left: 8%; }
+.f-helmet { --tilt: 16deg; --d: -.7; width: 17%; top: 6%; left: 16%; }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 100%; }
+  .actor { right: 11%; }
+  .f-helmet { left: 0; top: 20%; width: 14%; }
+  .f-knife { left: auto; right: -3%; width: 26%; bottom: 5%; }
+  .hero-copy { padding-block: 32px 14px; }
+  h1 { font-size: min(10vw, 70px); }
+  .intro { margin-block: 1em 1.4em; max-width: 44ch; }
+  .orbit { width: min(100%, 550px); margin-inline: auto; min-height: 0; aspect-ratio: 1.18; }
+}
+@media (max-width: 520px) {
+  .hero-actions { gap: 12px; }
+  .hero-actions .btn { min-width: 0; padding-inline: 1.1em; }
+  .meta { font-size: 13px; }
+}
