@@ -1,0 +1,29 @@
+.visuals { background: var(--plum); overflow: clip; isolation: isolate; }
+.visuals-inner { display: grid; grid-template-columns: 48% 52%; align-items: center; }
+.visuals-copy { padding-block: clamp(50px, 7vw, 130px); }
+.visuals-copy h2 { font-size: clamp(36px, 4.5vw, 84px); letter-spacing: -.045em; }
+.visuals-copy h2 span { display: block; color: var(--accent); }
+.visuals-copy p { margin-top: 1.35em; max-width: 36ch; font-size: clamp(17px, 1.4vw, 25px); color: #eadce4; text-wrap: pretty; }
+.visuals-copy b { color: #fff; font-weight: 800; }
+.visuals-copy small { display: block; max-width: 43ch; margin-top: 1.2em; font-size: clamp(14px, 1.05vw, 18px); color: #cbb1bf; text-wrap: pretty; }
+.visuals-art { position: relative; align-self: end; aspect-ratio: 1.21; pointer-events: none; user-select: none; }
+.visuals-art::before { content: ""; position: absolute; inset: 27% -1% 30%; border: 2px dashed #77405e; border-radius: 50%; transform: rotate(-27deg); }
+.visual-actor { position: absolute; width: 81%; bottom: -10%; left: 8%; }
+.visuals-art .prop { mix-blend-mode: screen; border-radius: 50%; }
+.pulse { --tilt: -14deg; --d: .9; left: -13%; bottom: 13%; width: 24%; filter: contrast(1.24) brightness(1.35); }
+.rain { --tilt: 14deg; --d: -.8; right: -1%; top: 5%; width: 23%; filter: contrast(1.3); }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: drift 5s ease-in-out infinite; }
+  .rain { animation: drift 6s ease-in-out -3s infinite reverse; }
+  @keyframes drift {
+    0%, 100% { translate: -3% 5%; rotate: -4deg; }
+    50% { translate: 4% -8%; rotate: 6deg; }
+  }
+}
+@media (max-width: 800px) {
+  .visuals-inner { grid-template-columns: 100%; }
+  .visuals-copy { padding-block: 42px 22px; }
+  .visuals-copy h2 { font-size: min(11vw, 56px); }
+  .visuals-art { width: min(100%, 490px); justify-self: center; }
+  .pulse { left: -6%; bottom: 24%; width: 21%; }
+}

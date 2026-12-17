@@ -10,8 +10,9 @@
 .nav a:hover::before { transform: none; }
 
 .actions { display: flex; justify-content: flex-end; align-items: center; gap: clamp(12px, 1.2vw, 24px); }
-.tg { display: grid; place-items: center; width: 44px; height: 44px; transition: color .18s; }
-.tg:hover { color: var(--accent); }
+.tg { display: grid; place-items: center; width: 44px; height: 44px; }
+.telegram { width: 120px; max-width: none; height: 90px; margin: -33px -48px; filter: brightness(0) invert(1); pointer-events: none; transition: translate .2s; }
+.tg:hover .telegram { translate: 2px -2px; }
 .get { display: inline-flex; align-items: center; min-height: 42px; padding: 0 1.25em; border-radius: 6px; background: #fff; color: var(--night); font-size: clamp(14px, 1vw, 18px); font-weight: 750; transition: background-color .18s; }
 .get:hover { background: var(--accent); }
 .burger { display: none; place-items: center; width: 42px; height: 42px; border-radius: 6px; background: #2a282c; }
@@ -39,7 +40,6 @@
 }
 
 @media (max-width: 520px) {
-  .tg { display: none; }
   .get { padding-inline: 14px; }
 }
 

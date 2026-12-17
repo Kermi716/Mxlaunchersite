@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="./css/sections/hero.css">
 <link rel="stylesheet" href="./css/sections/games.css">
 <link rel="stylesheet" href="./css/sections/gallery.css">
+<link rel="stylesheet" href="./css/sections/overlay.css">
+<link rel="stylesheet" href="./css/sections/visuals.css">
 <link rel="stylesheet" href="./css/sections/faq.css">
 <link rel="stylesheet" href="./css/sections/community.css">
 <link rel="stylesheet" href="./css/sections/footer.css">
@@ -48,11 +50,12 @@
     <nav class="nav" aria-label="Основная навигация">
       <a href="#games">Игры</a>
       <a href="#screens">Интерфейс</a>
+      <a href="#overlay">Оверлей</a>
       <a href="#install">Установка</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="actions">
-      <a class="tg" data-link="tg" aria-label="Telegram-канал"><img class="i" src="./assets/icons/sprite.svg#send" alt=""></a>
+      <a class="tg" data-link="tg" aria-label="Telegram-канал"><img class="telegram" src="./assets/telegram.png" alt=""></a>
       <a class="get" data-link="file" hidden>Скачать</a>
       <button type="button" class="burger" data-open="menu" aria-label="Открыть меню"><img class="i" src="./assets/icons/sprite.svg#menu" alt=""></button>
     </div>
@@ -66,11 +69,12 @@
       <nav aria-label="Меню телефона">
         <a href="#games"><img class="i" src="./assets/icons/sprite.svg#puzzle" alt="">Игры</a>
         <a href="#screens"><img class="i" src="./assets/icons/sprite.svg#monitor" alt="">Интерфейс</a>
+        <a href="#overlay"><img class="i" src="./assets/icons/sprite.svg#settings" alt="">Оверлей</a>
         <a href="#install"><img class="i" src="./assets/icons/sprite.svg#download" alt="">Установка</a>
         <a href="#faq"><img class="i" src="./assets/icons/sprite.svg#newspaper" alt="">FAQ</a>
       </nav>
       <div class="menu-contact" data-needs="tg support">
-        <a data-link="tg"><img class="i" src="./assets/icons/sprite.svg#send" alt="">Telegram</a>
+        <a data-link="tg"><img class="telegram" src="./assets/telegram.png" alt="">Telegram</a>
         <a data-link="support"><img class="i" src="./assets/icons/sprite.svg#user-round" alt="">Поддержка</a>
       </div>
     </div>
@@ -122,15 +126,20 @@
   </section>
 
   <section class="wrap gallery" id="screens" aria-labelledby="screens-title">
-    <div>
+    <div class="gallery-head">
       <h2 id="screens-title">Интерфейс</h2>
+      <div class="gallery-nav" hidden>
+        <span aria-live="polite"></span>
+        <button type="button" class="sq" data-step="-1" aria-label="Предыдущий экран"><img class="i" src="./assets/icons/sprite.svg#arrow-left" alt=""></button>
+        <button type="button" class="sq" data-step="1" aria-label="Следующий экран"><img class="i" src="./assets/icons/sprite.svg#arrow-right" alt=""></button>
+      </div>
+    </div>
       <div class="tabs" role="group" aria-label="Экраны лаунчера" hidden>
         <button type="button" data-src="./assets/Screenshot_1.png" aria-pressed="false">Главная</button>
         <button type="button" data-src="./assets/Screenshot_2.png" aria-pressed="false">Каталог</button>
         <button type="button" data-src="./assets/Screenshot_3.png" aria-pressed="false">Новости</button>
         <button type="button" data-src="./assets/Screenshot_5.png" aria-pressed="true">Настройки</button>
       </div>
-    </div>
     <p class="empty-shots" role="status" hidden>Скриншоты лаунчера ещё не загружены</p>
     <button class="preview" type="button" data-open="viewer" aria-label="Увеличить скриншот" hidden>
       <img class="screen" alt="" draggable="false">
@@ -145,6 +154,32 @@
       </div>
       <img class="screen" alt="" draggable="false">
     </dialog>
+  </section>
+
+  <section class="visuals" aria-labelledby="visuals-title">
+    <div class="wrap visuals-inner">
+      <div class="visuals-copy">
+        <h2 id="visuals-title">Визуальные <span>клиенты</span></h2>
+        <p>В MXlauncher есть не только читы. Визуальные клиенты позволяют изменить оформление игры.</p>
+        <small>Чтобы не рисковать баном, выбирай серверы, где разрешены такие клиенты.</small>
+      </div>
+      <div class="visuals-art" aria-hidden="true">
+        <img class="visual-actor" src="./assets/visualchel.png" width="1199" height="1312" loading="lazy" alt="">
+        <img class="prop pulse" src="./assets/pulse.jpg" width="640" height="640" loading="lazy" alt="">
+        <img class="prop rain" src="./assets/rain.jpg" width="640" height="640" loading="lazy" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap overlay" id="overlay" aria-labelledby="overlay-title">
+    <img class="overlay-actor" src="./assets/overleychel.png" alt="Персонаж держит меню игрового оверлея MXlauncher" loading="lazy">
+    <div class="overlay-copy">
+      <h2 id="overlay-title">Игровой <span>оверлей</span></h2>
+      <p>В настройках лаунчера включи «Игровой оверлей».</p>
+      <button class="overlay-shot link" type="button" data-open="viewer" data-settings hidden>
+        Показать настройки <img class="i" src="./assets/icons/sprite.svg#maximize" alt="">
+      </button>
+    </div>
   </section>
 
   <section class="wrap help" id="install" aria-labelledby="install-title">

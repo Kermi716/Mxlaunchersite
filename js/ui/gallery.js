@@ -2,12 +2,14 @@ const initGallery = async () => {
   const menu = document.querySelector('.gallery .tabs');
   const buttons = [...menu.querySelectorAll('button')];
   const settings = menu.querySelector('[aria-pressed="true"]');
-  const shortcut = document.querySelector('[data-settings]');
+  const nav = document.querySelector('.gallery-nav');
   await Promise.all(buttons.map(async tab => {
     const img = new Image();
     img.src = tab.dataset.src;
     try {
       await img.decode();
+      img.alt = '';
+      tab.prepend(img);
     } catch {
       tab.hidden = true;
     }
@@ -19,7 +21,8 @@ const initGallery = async () => {
     return;
   }
 
-  menu.hidden = tabs.length === 1;
+  nav.hidden = menu.hidden = tabs.length === 1;
+  document.querySelector('.gallery').classList.toggle('single', tabs.length === 1);
   document.querySelector('.preview').hidden = false;
   const pics = document.querySelectorAll('.screen');
   const view = document.getElementById('viewer');
@@ -31,6 +34,7 @@ const initGallery = async () => {
     const tab = tabs[idx];
     tabs.forEach((el, i) => el.setAttribute('aria-pressed', i === idx));
     title.textContent = tab.textContent;
+    nav.querySelector('span').textContent = (idx + 1) + ' / ' + tabs.length;
     pics.forEach(pic => {
       pic.src = tab.dataset.src;
       pic.alt = tab.textContent;
@@ -39,9 +43,13 @@ const initGallery = async () => {
 
   tabs.forEach((el, i) => el.onclick = () => select(i));
   select(idx);
-  shortcut.hidden = !tabs.includes(settings);
-  shortcut.onclick = () => select(tabs.indexOf(settings));
-  view.querySelectorAll('[data-step]').forEach(el => {
+  if (tabs.includes(settings)) {
+    document.querySelectorAll('[data-settings]').forEach(btn => {
+      btn.hidden = false;
+      btn.onclick = () => select(tabs.indexOf(settings));
+    });
+  }
+  document.querySelectorAll('.gallery [data-step]').forEach(el => {
     el.hidden = tabs.length === 1;
     el.onclick = () => select(idx + Number(el.dataset.step));
   });
