@@ -7,6 +7,6 @@ const cfg = {
     file: apiPath + 'download',
     tg: 'https://t.me/mxlaunchers',
     chat: '',
-    support: ''
+    support: 'https://t.me/lfds13'
   }
 };
