@@ -1,3 +1,9 @@
+if (location.protocol === 'file:') {
+  document.querySelectorAll('a[href^="./"], a[href^="../"]').forEach(a => {
+    if (a.pathname.endsWith('/')) a.pathname += 'index.html';
+  });
+}
+
 const initLinks = () => {
   const { links } = cfg;
   document.querySelectorAll('[data-version]').forEach(el => {

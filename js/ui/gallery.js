@@ -1,7 +1,7 @@
 const initGallery = async () => {
   const menu = document.querySelector('.gallery .tabs');
   const buttons = [...menu.querySelectorAll('button')];
-  const settings = menu.querySelector('[aria-pressed="true"]');
+  const settings = menu.querySelector('[data-settings-tab]');
   const nav = document.querySelector('.gallery-nav');
   await Promise.all(buttons.map(async tab => {
     const img = new Image();
@@ -27,7 +27,7 @@ const initGallery = async () => {
   const pics = document.querySelectorAll('.screen');
   const view = document.getElementById('viewer');
   const title = view.querySelector('span');
-  let idx = Math.max(0, tabs.indexOf(settings));
+  let idx = 0;
 
   const select = n => {
     idx = (n + tabs.length) % tabs.length;

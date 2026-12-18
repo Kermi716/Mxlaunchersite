@@ -7,7 +7,7 @@ h1 span { display: block; margin-top: .09em; color: var(--accent); font: 850 .94
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 .hero-actions .btn { min-width: 11em; }
 .meta { color: #cfb9c5; font-size: clamp(14px, 1vw, 18px); font-weight: 630; }
-.hero-actions [data-release] { flex-basis: 100%; text-align: left; }
+.hero-actions [data-release], .hero-actions [data-ads] { flex-basis: 100%; text-align: left; }
 .meta strong { color: #fff; }
 .orbit { position: relative; align-self: stretch; container-type: inline-size; min-height: min(42vw, 785px); pointer-events: none; user-select: none; }
 .orbit span { position: absolute; top: 49%; left: 49%; color: #a73868; font: 900 54cqw/1 var(--brand); letter-spacing: -.09em; transform: translate(-50%, -50%) skew(-11deg) rotate(-8deg); }

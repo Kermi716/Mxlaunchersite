@@ -21,7 +21,8 @@ const initApi = async (manual = false) => {
     const fresh = Date.now() - data.at * 1000 < api.maxAge;
     document.querySelector('.notice').hidden = !fresh || data.work !== false;
     cfg.version = data.version;
-    available = data.download !== false && Boolean(data.version);
+    available = data.download === true;
+    document.querySelector('[data-ads]').hidden = !available || !data.ads;
     msg.hidden = true;
     check.onclick = retry;
     initLinks();

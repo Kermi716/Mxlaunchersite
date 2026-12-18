@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#111012">
 <meta name="color-scheme" content="dark">
 <title>MXlauncher</title>
-<meta name="description" content="MXlauncher: лаунчер для Windows. Каталог игр и загрузка лаунчера. Без рекламы и обязательных подписок.">
+<meta name="description" content="MXlauncher для Windows. Каталог игр и визуальные клиенты.">
 <link rel="icon" href="./favicon/favicon.ico" sizes="any">
 <link rel="icon" href="./favicon/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="./favicon/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -19,7 +19,6 @@
 <link rel="stylesheet" href="./css/sections/hero.css">
 <link rel="stylesheet" href="./css/sections/games.css">
 <link rel="stylesheet" href="./css/sections/gallery.css">
-<link rel="stylesheet" href="./css/sections/overlay.css">
 <link rel="stylesheet" href="./css/sections/visuals.css">
 <link rel="stylesheet" href="./css/sections/faq.css">
 <link rel="stylesheet" href="./css/sections/community.css">
@@ -50,7 +49,6 @@
     <nav class="nav" aria-label="Основная навигация">
       <a href="#games">Игры</a>
       <a href="#screens">Интерфейс</a>
-      <a href="#overlay">Оверлей</a>
       <a href="#install">Установка</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -69,7 +67,6 @@
       <nav aria-label="Меню телефона">
         <a href="#games"><img class="i" src="./assets/icons/sprite.svg#puzzle" alt="">Игры</a>
         <a href="#screens"><img class="i" src="./assets/icons/sprite.svg#monitor" alt="">Интерфейс</a>
-        <a href="#overlay"><img class="i" src="./assets/icons/sprite.svg#settings" alt="">Оверлей</a>
         <a href="#install"><img class="i" src="./assets/icons/sprite.svg#download" alt="">Установка</a>
         <a href="#faq"><img class="i" src="./assets/icons/sprite.svg#newspaper" alt="">FAQ</a>
       </nav>
@@ -88,11 +85,12 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1 id="hero-title">Лаунчер читов <span>MXlauncher</span></h1>
-        <p class="intro">Выбери игру в каталоге и запусти сборку без рекламы и подписок.</p>
+        <p class="intro">Выбери игру в каталоге и запусти сборку через MXlauncher.</p>
         <p class="notice" hidden role="status">На сервере идут технические работы</p>
         <div class="hero-actions">
           <a class="btn" data-link="file" hidden><img class="i" src="./assets/icons/sprite.svg#download" alt="">Скачать</a>
           <p class="meta" data-version hidden>Версия <strong data-cfg="version"></strong> · <span data-cfg="os"></span></p>
+          <span class="meta" data-ads hidden>Перед скачиванием откроется реклама Work.ink.</span>
           <button type="button" class="meta" data-release hidden></button>
         </div>
       </div>
@@ -135,10 +133,10 @@
       </div>
     </div>
       <div class="tabs" role="group" aria-label="Экраны лаунчера" hidden>
-        <button type="button" data-src="./assets/Screenshot_1.png" aria-pressed="false">Главная</button>
+        <button type="button" data-src="./assets/Screenshot_1.png" aria-pressed="true">Главная</button>
         <button type="button" data-src="./assets/Screenshot_2.png" aria-pressed="false">Каталог</button>
         <button type="button" data-src="./assets/Screenshot_3.png" aria-pressed="false">Новости</button>
-        <button type="button" data-src="./assets/Screenshot_5.png" aria-pressed="true">Настройки</button>
+        <button type="button" data-src="./assets/Screenshot_5.png" aria-pressed="false" data-settings-tab>Настройки</button>
       </div>
     <p class="empty-shots" role="status" hidden>Скриншоты лаунчера ещё не загружены</p>
     <button class="preview" type="button" data-open="viewer" aria-label="Увеличить скриншот" hidden>
@@ -171,23 +169,12 @@
     </div>
   </section>
 
-  <section class="wrap overlay" id="overlay" aria-labelledby="overlay-title">
-    <img class="overlay-actor" src="./assets/overleychel.png" alt="Персонаж держит меню игрового оверлея MXlauncher" loading="lazy">
-    <div class="overlay-copy">
-      <h2 id="overlay-title">Игровой <span>оверлей</span></h2>
-      <p>В настройках лаунчера включи «Игровой оверлей».</p>
-      <button class="overlay-shot link" type="button" data-open="viewer" data-settings hidden>
-        Показать настройки <img class="i" src="./assets/icons/sprite.svg#maximize" alt="">
-      </button>
-    </div>
-  </section>
-
   <section class="wrap help" id="install" aria-labelledby="install-title">
     <div class="start">
-      <h2 id="install-title">Первый запуск</h2>
+      <h2 id="install-title">Установка</h2>
       <ol>
-        <li>Скачай и открой MXlauncher.</li>
-        <li>Войди в аккаунт.</li>
+        <li>Скачай и запусти MXlauncherSetup.exe.</li>
+        <li>Установи MXlauncher и войди в аккаунт.</li>
         <li>Выбери игру во вкладке «Читы».</li>
       </ol>
       <a class="btn" data-link="file" hidden><img class="i" src="./assets/icons/sprite.svg#download" alt="">Скачать для <span data-cfg="os"></span></a>
@@ -219,7 +206,7 @@
   </aside>
 </main>
 
-<footer class="footer">
+<footer class="footer" id="contacts">
   <div class="wrap">
     <div class="footer-nav">
       <div class="footer-brand">
@@ -233,6 +220,7 @@
         <a data-link="chat">Чат</a>
         <a data-link="support">Поддержка</a>
         <span data-offline>Поддержка пока недоступна</span>
+        <a href="./privacy/">Политика конфиденциальности</a>
       </nav>
       <a class="sq" href="#top" aria-label="Наверх"><img class="i" src="./assets/icons/sprite.svg#arrow-up" alt=""></a>
     </div>
